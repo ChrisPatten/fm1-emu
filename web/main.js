@@ -821,7 +821,7 @@ function keyId(k, shift = false) {
 const padKey = (k) => (board === 1 && /^[1-8]$/.test(k) ? Number(k) - 1 : -1);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { unstickAll(); return; }
-  if (e.metaKey || e.ctrlKey || e.target instanceof HTMLSelectElement) return;
+  if (globalThis.fm1KeysOff || e.metaKey || e.ctrlKey || e.target instanceof HTMLSelectElement || /^(INPUT|TEXTAREA)$/.test(e.target?.tagName ?? "")) return;
   if (ENC_KEYS[e.key]) { e.preventDefault(); turn(...ENC_KEYS[e.key]); return; }
   const pad = padKey(e.key);
   if (pad >= 0) { e.preventDefault(); if (!e.repeat) setAnalog(pad, 700); return; }
@@ -833,6 +833,7 @@ addEventListener("keydown", (e) => {
   setKey(id, true);
 });
 addEventListener("keyup", (e) => {
+  if (globalThis.fm1KeysOff && !held.has(e.code)) return;
   const pad = padKey(e.key);
   if (pad >= 0) { setAnalog(pad, 0); return; }
   const id = held.get(e.code) ?? keyId(e.key, e.shiftKey);

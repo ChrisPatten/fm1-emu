@@ -97,3 +97,6 @@ html[data-app] #perfwarn[hidden] { display: none; }
 #app-toast.on { opacity: 1; transform: translate(-50%, 0); }
 html[data-menu] #app-toast { display: none; }
 @media (prefers-reduced-motion: reduce) { #app-drawer, #app-scrim, #app-toast { transition: none !important; } }
+
+#app-drawer .app-kbd { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-size: 14px; }
+#app-drawer .app-kbd input { width: 22px; height: 22px; }

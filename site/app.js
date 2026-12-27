@@ -42,7 +42,15 @@
   const view = document.querySelector(".view");
   const side = document.querySelector("aside.side");
   const library = document.getElementById("firmwares");
-  for (const n of [status, view, side, library]) if (n) scroll.append(n);
+  // keyboard shortcuts on/off (off: typing in the search or elsewhere never plays notes)
+  const kbd = el("label", { className: "app-kbd" });
+  const kbdBox = el("input", { type: "checkbox", id: "app-kbd" });
+  kbd.append(kbdBox, " Keyboard shortcuts (play notes with the keys)");
+  const kbdSet = (on) => { window.fm1KeysOff = !on; kbdBox.checked = on; try { localStorage.setItem("fm1-kbd", on ? "1" : "0"); } catch {} };
+  let kbdOn = true; try { kbdOn = localStorage.getItem("fm1-kbd") !== "0"; } catch {}
+  kbdSet(kbdOn);
+  kbdBox.addEventListener("change", () => kbdSet(kbdBox.checked));
+  for (const n of [status, kbd, view, side, library]) if (n) scroll.append(n);
   const links = el("div", { className: "app-links" });
   for (const [t, h] of [["Full site", `${location.pathname}?site=1`], ["Source", "https://github.com/ChrisPatten/fm1-emu"]]) links.append(el("a", { textContent: t, href: h }));
   scroll.append(links);
