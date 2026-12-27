@@ -1,0 +1,19 @@
+{
+  "name": "SMK-37 Emulator",
+  "short_name": "SMK-37",
+  "description": "The M-VAVE SMK-37 keyboard, emulated: runs the community firmwares, and your own builds.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#18191b",
+  "theme_color": "#18191b",
+  "categories": ["music", "utilities"],
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

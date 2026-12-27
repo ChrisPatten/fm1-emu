@@ -17,6 +17,9 @@ export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 export RUSTFLAGS="${RUSTFLAGS:-} -Cllvm-args=-inline-threshold=2000"
 # the function table exported and growable: the JIT installs compiled blocks in it (web/jit.js)
 RUSTFLAGS="$RUSTFLAGS -Clink-arg=--export-table -Clink-arg=--growable-table"
+if [ -f "$ROOT/web/fm1_web.wasm" ] && [ -z "${FORCE_CARGO:-}" ]; then
+  WASM="$ROOT/web/fm1_web.wasm"   # prebuilt module committed to the fork: no Rust needed
+else
 TC="${RUSTUP_TC:-$HOME/.rustup/toolchains/stable-aarch64-apple-darwin}"
 if [ -d "$TC" ]; then
   DYLD_FALLBACK_LIBRARY_PATH="$TC/lib" RUSTC="$TC/bin/rustc" "$TC/bin/cargo" build --release -p fm1-web \
@@ -24,9 +27,11 @@ if [ -d "$TC" ]; then
 else
   cargo build --release -p fm1-web --target wasm32-unknown-unknown --target-dir target/wasm
 fi
+  WASM=target/wasm/wasm32-unknown-unknown/release/fm1_web.wasm
+fi
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cp target/wasm/wasm32-unknown-unknown/release/fm1_web.wasm "$OUT/"
+cp "$WASM" "$OUT/"
 cp web/index.html web/style.css web/main.js web/panel3d.js web/fm1.glb web/persistence.js web/tryout.js web/worklet.js web/jit.js web/fwsc.js web/firmwares.json web/og.png web/app.css web/app.js web/sw.js web/manifest.webmanifest "$OUT/"
 # the app's icons (apple-touch-icon, manifest icons), shared by both pages
 mkdir -p "$OUT/icons" && cp web/icons/* "$OUT/icons/"
