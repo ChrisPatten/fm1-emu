@@ -364,3 +364,11 @@ Built on the community's reverse engineering of the FM-1:
 kagaimiq's [jielie](https://kagaimiq.github.io/jielie), the hardware layer of
 [hugelton/Felucca](https://github.com/hugelton/Felucca) and
 [awesome-fm-1](https://github.com/cicloid/awesome-fm-1). Thanks to every firmware author for publishing their work.
+
+## iPad / PWA app mode (this fork)
+
+The web page runs as an installable app: the synth fills the screen, and every option (firmware, clock,
+theme, Open .fwsc…, saves, MIDI, the firmware list) sits behind the ☰ button. Add it to the Home Screen
+from Safari (Share → Add to Home Screen). It needs https (or localhost) for audio and offline use.
+`?site=1` shows the original page; `?embed=1` is unchanged. Local files: ☰ → Open .fwsc… (the iPad Files
+picker), or `?fw=…` / drag-and-drop as before. Files: `web/app.css`, `web/app.js`, `web/sw.js`, `web/manifest.webmanifest`, `web/icons/`.
